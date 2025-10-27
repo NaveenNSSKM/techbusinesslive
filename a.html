@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TechbusinessLive</title>
+  <link rel="shortcut icon" href="https://techbusinesslive.com/wp-content/uploads/2021/07/tbl-fav-32.png" type="image/x-icon" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Slick CSS -->
+  <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css"/>
+  <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css"/>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Lexend+Deca&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Lexend Deca', 'Helvetica Neue', Helvetica, sans-serif;
+    }
+
+    body {
+      background: white;
+      color: #000;
+      overflow-x: hidden;
+    }
+
+   /* HEADER */
+    header {
+      width: 100%;
+      padding: 18px 25px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: fixed;
+      top: 0;
+      left: 0;
+      background: white;
+      z-index: 700;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+
+    .logo img {
+      width: 140px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #000;
+      font-weight: 500;
+      font-size: 1rem;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #ff7a21;
+    }
+
+    .dropdown {
+      position: relative;
+    }
+
+    .dropdown > a::after {
+      content: "▼";
+      font-size: 0.6rem;
+      margin-left: 6px;
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      top: 140%;
+      left: 0;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      min-width: 180px;
+      overflow: hidden;
+      animation: dropdownFade 0.3s ease;
+      z-index: 99;
+    }
+
+    .dropdown-content a {
+      display: block;
+      color: #000;
+      padding: 12px 18px;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    .dropdown-content a:hover {
+      background: #ff7a21;
+      color: #fff;
+    }
+
+    .dropdown:hover .dropdown-content {
+      display: block;
+    }
+
+    @keyframes dropdownFade {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Mobile Menu */
+    .menu-toggle {
+      display: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        position: fixed;
+        top: 70px;
+        right: -100%;
+        background: white;
+        flex-direction: column;
+        width: 250px;
+        height: 100vh;
+        justify-content: flex-start;
+        align-items: flex-start;
+        padding: 30px 20px;
+        transition: right 0.4s ease;
+        box-shadow: -3px 0 10px rgba(0,0,0,0.1);
+      }
+
+      nav.active {
+        right: 0;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      nav a {
+        margin: 15px 0;
+        font-size: 1.1rem;
+      }
+    }
+
+
+    /* HERO SECTION */
+    section.hero {
+      position: relative;
+      text-align: center;
+      padding: 150px 30px 150px;
+      background: linear-gradient(180deg, #ff792e, #ff7327);
+      color: #000;
+      overflow: hidden;
+    }
+
+    /* Animated hero background image */
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url('https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1350&q=80') center/cover no-repeat;
+      opacity: 0.2;
+      animation: heroFloat 15s ease-in-out infinite alternate;
+      z-index: 1;
+    }
+
+    @keyframes heroFloat {
+      0% { transform: scale(1) translateY(0); }
+      50% { transform: scale(1.05) translateY(-10px); }
+      100% { transform: scale(1) translateY(0); }
+    }
+
+    .hero-content {
+      max-width: 900px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    h1 {
+      font-size: 4rem;
+      font-weight: 800;
+      letter-spacing: -1px;
+      margin-bottom: 20px;
+      opacity: 0;
+      animation: fadeUp 1s ease forwards;
+    }
+
+    h3 {
+      font-size: 1.5rem;
+      font-weight: 500;
+      margin-bottom: 25px;
+      opacity: 0;
+      animation: fadeUp 1s ease forwards 0.3s;
+    }
+
+    p {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      opacity: 0;
+      animation: fadeUp 1s ease forwards 0.6s;
+      margin-bottom: 40px;
+    }
+
+    button {
+      background: #008B8B;
+      color: white;
+      border: none;
+      padding: 15px 45px;
+      border-radius: 50px;
+      font-size: 1.1rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      opacity: 0;
+      animation: fadeUp 1s ease forwards 0.9s;
+    }
+
+    button:hover {
+      background: #077d7d;
+      transform: translateY(-3px);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+
+      h1 {
+          display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 3rem;
+    display: flex;
+    flex-wrap: wrap;
+    perspective: 1000px;
+    color: #333;
+  }
+  .flip {
+    display: inline-block;
+    transform-origin: bottom;
+    opacity: 0;
+    animation: flipIn 0.8s cubic-bezier(0.68, -0.55, 0.27, 1.55) forwards;
+    margin-right: 0.05em; /* keeps space between letters */
+  }
+  @keyframes flipIn {
+    0% { transform: rotateX(-90deg); opacity: 0; }
+    60% { transform: rotateX(20deg); opacity: 1; }
+    100% { transform: rotateX(0deg); opacity: 1; }
+  }
+  .teal { color: #008B8B; }
+
+    /* WAVE animation (left-right alternate) */
+    .hero-wave {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 200%;
+      height: 100px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V95.8C67.44,118.92,143.94,111.31,213.34,92.83Z' fill='%23ffffff'/%3E%3C/svg%3E");
+      background-repeat: repeat-x;
+      background-size: contain;
+      animation: waveMove 10s linear infinite alternate;
+      z-index: 3;
+    }
+
+    @keyframes waveMove {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+/* Responsive Hero Adjustments */
+@media (max-width: 1024px) {
+  /* Hide wave on tablet and below */
+  .hero-wave {
+    display: none;
+  }
+
+  /* Adjust hero padding for tablet */
+  section.hero {
+    padding: 120px 20px 120px;
+  }
+
+  h1 {
+    font-size: 2.5rem;
+     margin-top: 40px;
+  }
+
+  h3 {
+    font-size: 1.3rem;
+  }
+
+  p {
+    font-size: 1rem;
+  }
+
+  button {
+    padding: 12px 35px;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Further adjustments for mobile */
+  section.hero {
+    padding: 100px 15px 100px;
+  }
+
+  h1 {
+    margin-top: 40px;
+    font-size: 2rem;
+  }
+
+  h3 {
+    font-size: 1.1rem;
+  }
+
+  p {
+    font-size: 0.95rem;
+  }
+
+  button {
+    padding: 10px 25px;
+    font-size: 0.95rem;
+  }
+}
+
+
+
+    /* ==== CLIENT SECTION ==== */
+.client-section {
+  text-align: center;
+  margin: 100px auto 50px;
+  padding: 80px 20px;
+  background-color: #f5f5f5;
+}
+
+.client-section h2 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #000;
+  margin-bottom: 8px;
+  animation: fadeUp 1s ease forwards 0.6s;
+}
+
+.client-section p {
+  font-size: 1.1rem;
+  color: #666;
+  margin-bottom: 50px;
+  animation: fadeUp 1s ease forwards 0.9s;
+}
+
+.logo-slider {
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+  max-width: 1300px;
+  margin: 0 auto;
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  padding: 40px 0;
+}
+
+/* Smooth infinite scroll */
+.slider-track {
+  display: flex;
+  width: calc(250px * 10);
+  animation: scrollLeft 25s linear infinite;
+}
+
+@keyframes scrollLeft {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.slide {
+  width: 250px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0.8;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.slide img {
+  width: 120px;
+  height: auto;
+  filter: grayscale(100%);
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.slide img:hover {
+  filter: grayscale(0);
+  transform: scale(1.1);
+}
+
+/* Optional fade edges for premium look */
+.logo-slider::before,
+.logo-slider::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 100px;
+  height: 100%;
+  z-index: 2;
+}
+
+.logo-slider::before {
+  left: 0;
+  background: linear-gradient(to right, white 0%, transparent 100%);
+}
+
+.logo-slider::after {
+  right: 0;
+  background: linear-gradient(to left, white 0%, transparent 100%);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .slide {
+    width: 180px;
+  }
+  .slide img {
+    width: 90px;
+  }
+}
+
+@media (max-width: 480px) {
+  .slide {
+    width: 140px;
+  }
+  .slide img {
+    width: 70px;
+  }
+}
+
+    /* ==== FOOTER ==== */
+    .footer {
+      background-color: white;
+      color: black;
+      padding: 20px 0;
+      position: relative;
+      overflow: hidden;
+      margin-top: 80px;
+      border-top-left-radius: 50px;
+      border-top-right-radius: 50px;
+    }
+
+    .footer-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      text-align: center;
+    }
+
+    .newsletter-section h3 {
+      font-size: 14px;
+      margin-bottom: 10px;
+      color: black;
+      font-weight: normal;
+    }
+
+    .newsletter-section h2 {
+      font-size: 28px;
+      margin-bottom: 20px;
+    }
+
+    .newsletter-form {
+      display: flex;
+      max-width: 600px;
+      margin: 0 auto;
+      border-radius: 5px;
+      overflow: hidden;
+    }
+
+    .newsletter-form input {
+      flex: 1;
+      padding: 15px;
+      border: none;
+      font-size: 16px;
+    }
+
+    .newsletter-form button {
+      background-color: #F47C20;
+      color: black;
+      border: none;
+      padding: 15px 30px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background-color 0.3s;
+    }
+
+    .newsletter-form button:hover {
+      background-color: #c5702e;
+    }
+
+
+
+/* slider section */
+ h2 {
+  margin-top: 120px;
+       font-size: 2.2rem;
+  font-weight: 700;
+  color: #000;
+  margin-bottom: 50px;
+  animation: fadeUp 1s ease forwards 0.6s;
+  text-align: center;
+    }
+
+ .carousel {
+  width: 90%;
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+  perspective: 1200px; /* Adds depth */
+}
+
+/* Base image style */
+.slick-slide img {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  border-radius: 10px;
+  opacity: 0.35;
+  transform: scale(0.8) rotateY(10deg);
+  filter: blur(4px) brightness(0.6) saturate(75%);
+  transition: 
+    transform 1.2s cubic-bezier(0.65, 0, 0.35, 1),
+    opacity 0.9s ease,
+    filter 1.2s ease,
+    box-shadow 1s ease,
+    border-radius 0.6s ease;
+}
+
+/* Smooth slide transitions */
+.slick-slide {
+  transition: transform 1.2s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* Enhanced center focus */
+.slick-center img {
+  opacity: 1;
+  transform: scale(1.05) rotateY(0deg) translateY(-12px);
+  filter: blur(0px) brightness(1.05) saturate(115%);
+  border-radius: 15px;
+  z-index: 15;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45), 0 0 60px rgba(255, 255, 255, 0.2);
+  animation: cinematicFocus 6s ease-in-out infinite alternate;
+}
+
+/* 👇 Subtle glowing + 3D movement effect */
+@keyframes cinematicFocus {
+  0% {
+    transform: scale(1.05) rotateY(0deg) translateY(-12px);
+    filter: brightness(1.05) saturate(115%);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45),
+                0 0 60px rgba(255, 255, 255, 0.2);
+  }
+  25% {
+    transform: scale(1.06) rotateY(-2deg) translateY(-14px);
+    filter: brightness(1.07) saturate(120%);
+  }
+  50% {
+    transform: scale(1.07) rotateY(2deg) translateY(-16px);
+    filter: brightness(1.1) saturate(125%);
+  }
+  75% {
+    transform: scale(1.06) rotateY(-1deg) translateY(-13px);
+    filter: brightness(1.08) saturate(118%);
+  }
+  100% {
+    transform: scale(1.05) rotateY(0deg) translateY(-12px);
+    filter: brightness(1.05) saturate(115%);
+  }
+}
+
+/* Optional: subtle background blur glow for center image */
+.slick-center::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(255,255,255,0.1), transparent 70%);
+  z-index: 5;
+  pointer-events: none;
+}
+
+
+
+/* Arrow container */
+.slick-prev,
+.slick-next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 25px rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.4s ease;
+}
+
+/* Arrow positioning */
+.slick-prev {
+  left: 20px;
+}
+.slick-next {
+  right: 20px;
+}
+
+/* Arrow icons */
+.slick-prev:before,
+.slick-next:before {
+  font-size: 26px;
+  color: #fff;
+  opacity: 0.9;
+  transition: all 0.3s ease;
+}
+
+/* Hover glow */
+.slick-prev:hover,
+.slick-next:hover {
+  transform: translateY(-50%) scale(1.15);
+  background: rgba(255, 255, 255, 0.45);
+  box-shadow: 0 8px 25px rgba(255, 122, 0, 0.4);
+}
+
+.slick-prev:hover:before,
+.slick-next:hover:before {
+  color: #ff7a00;
+  opacity: 1;
+}
+
+/* Click feedback */
+.slick-prev:active,
+.slick-next:active {
+  transform: translateY(-50%) scale(0.95);
+  box-shadow: 0 2px 10px rgba(255, 122, 0, 0.2);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .slick-slide img {
+    height: 320px;
+  }
+
+  .slick-prev,
+  .slick-next {
+    width: 45px;
+    height: 45px;
+  }
+
+  .slick-prev {
+    left: 10px;
+  }
+  .slick-next {
+    right: 10px;
+  }
+
+  .slick-prev:before,
+  .slick-next:before {
+    font-size: 20px;
+  }
+}
+
+    /* slider section end */
+
+
+
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="logo">
+      <img src="WhatsApp_Image_2025-03-20_at_08.59.53-removebg-preview.png" alt="Agency Logo">
+    </div>
+    <i class="fas fa-bars menu-toggle" id="menuToggle"></i>
+    <nav id="navbar">
+      <a href="#">About</a>
+      <a href="#">Services</a>
+      <div class="dropdown">
+        <a href="#" class="dropdown-toggle">Asset Hub</a>
+        <div class="dropdown-content">
+          <a href="#">Case Studies</a>
+          <a href="#">Resources</a>
+          <a href="#">Blog</a>
+        </div>
+      </div>
+      <a href="#">Contact</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+<h1 id="animated-text"></h1>      <h3>Expert Strategies for Growth</h3>
+      <p>K. Brooks Digital Marketing Agency, based in Miami, specializes in SEO and data-driven strategies that help businesses achieve powerful results.</p>
+      <button>Contact</button>
+    </div>
+    <div class="hero-wave"></div>
+  </section>
+
+
+  <script>
+    const text = "Elevate your Presence";
+    const container = document.getElementById("animated-text");
+
+    function createAnimation() {
+      container.innerHTML = ""; // clear old spans
+      text.split("").forEach((char, i) => {
+        const span = document.createElement("span");
+        span.textContent = char === " " ? "\u00A0" : char;
+        span.className = "flip";
+        if (i < 7 && char !== " ") span.classList.add("teal"); // 'Elevate' in teal
+        span.style.animationDelay = `${i * 0.1}s`;
+        container.appendChild(span);
+      });
+    }
+
+    // Play once on load
+    createAnimation();
+
+    // Observer to re-trigger animation when visible
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          createAnimation(); // restart animation
+        }
+      });
+    }, { threshold: 0.5 }); // trigger when 50% visible
+
+    observer.observe(container);
+  </script>
+  <!-----------------------------------------Slider Section ---------------------------------------------------------->
+
+
+  <h2>Product Overview</h2>
+
+  <div class="carousel">
+    <div><img src="bmw_f30_widebody_car_4k_8k_hd_cars.jpg" alt="Wedding 1"></div>
+    <div><img src="photo-1484950763426-56b5bf172dbb.jpg" alt="Wedding 2"></div>
+    <div><img src="4K-vs-8K-TVs-The-Visual-Difference-Plus-Pros-And-Con.jpg" alt="Wedding 3"></div>
+    <div><img src="g4Tf6Wq.jpg" alt="Wedding 4"></div>
+    
+  </div>
+
+  <!-- jQuery + Slick JS -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
+
+  <script>
+    $('.carousel').slick({
+      centerMode: true,
+      centerPadding: '200px',
+      slidesToShow: 1,
+      autoplay: true,
+      autoplaySpeed: 3000,
+      speed: 1000,
+      arrows: true,
+      dots: false,
+      focusOnSelect: true,
+      pauseOnHover: false,
+      cssEase: 'cubic-bezier(0.65, 0, 0.35, 1)',
+      responsive: [
+        {
+          breakpoint: 1024,
+          settings: { centerPadding: '120px' }
+        },
+        {
+          breakpoint: 768,
+          settings: { centerPadding: '40px' }
+        }
+      ]
+    });
+  </script>
+
+<!---------------------------------------------------Slider Section End---------------------------------------------->
+
+<!-- CLIENT SECTION -->
+<section class="client-section">
+  <h2>Client Portfolio</h2>
+  <p>Trusted Partnerships</p>
+  <div class="logo-slider">
+    <div class="slider-track">
+      <!-- First Set -->
+      <div class="slide"><img src="areno.png" alt="Logo 1" /></div>
+      <div class="slide"><img src="dell.png" alt="Logo 2" /></div>
+      <div class="slide"><img src="google.png" alt="Logo 3" /></div>
+      <div class="slide"><img src="ibm.png" alt="Logo 4" /></div>
+      <div class="slide"><img src="one.png" alt="Logo 5" /></div>
+
+      <!-- Duplicate Set (for smooth infinite scroll) -->
+      <div class="slide"><img src="areno.png" alt="Logo 1" /></div>
+      <div class="slide"><img src="dell.png" alt="Logo 2" /></div>
+      <div class="slide"><img src="google.png" alt="Logo 3" /></div>
+      <div class="slide"><img src="ibm.png" alt="Logo 4" /></div>
+      <div class="slide"><img src="one.png" alt="Logo 5" /></div>
+    </div>
+  </div>
+</section>
+
+<!-------------------------------------------------------------------------->
+
+
+    <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navbar = document.getElementById('navbar');
+
+    menuToggle.addEventListener('click', () => {
+      navbar.classList.toggle('active');
+      menuToggle.classList.toggle('fa-bars');
+      menuToggle.classList.toggle('fa-times');
+    });
+  </script>
+</body>
+</html>

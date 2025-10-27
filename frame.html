@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Intelous Ad Display</title>
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: #0f172a;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: #fff;
+      font-family: Arial, sans-serif;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 28px;
+      color: #fff;
+    }
+
+    /* Wrapper for video and ad below it */
+    .ads-video {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .video-container {
+      position: relative;
+      width: 700px;
+      height: 440px;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+      background: #000;
+    }
+
+    video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 16px;
+      display: block;
+    }
+
+    /* Thumbnail overlay */
+    .thumbnail {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 16px;
+      z-index: 1;
+      transition: opacity 0.4s ease;
+    }
+
+    .thumbnail.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Play button */
+    .play-button {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(255, 255, 255, 0.85);
+      border: none;
+      border-radius: 50%;
+      width: 90px;
+      height: 90px;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: transform 0.3s ease, background 0.3s ease;
+      z-index: 2;
+      overflow: hidden;
+    }
+
+    .play-button::before {
+      content: "▶";
+      font-size: 40px;
+      color: #0f172a;
+      margin-left: 5px;
+      z-index: 3;
+      position: relative;
+    }
+
+    .play-button::after {
+      content: "";
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      top: 0;
+      left: 0;
+      z-index: 1;
+      background: radial-gradient(rgba(255, 255, 255, 0.3), transparent 70%);
+      opacity: 0;
+      transform: scale(1);
+      transition: opacity 0.3s ease;
+    }
+
+    .play-button:hover {
+      transform: translate(-50%, -50%) scale(1.1);
+      background: rgba(255, 255, 255, 1);
+    }
+
+    .play-button:hover::after {
+      opacity: 1;
+      animation: wave 1.4s infinite ease-out;
+    }
+
+    @keyframes wave {
+      0% { transform: scale(1); opacity: 0.6; }
+      100% { transform: scale(2.5); opacity: 0; }
+    }
+
+    /* Ad image below video, aligned right */
+    .right-ad {
+      width: 80%; /* same width as video */
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .right-ad img {
+        margin-top: 20px;
+      width: 90%;
+      height: 150px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .video-container {
+        width: 95%;
+        aspect-ratio: 16 / 9;
+        height: auto;
+      }
+
+      .right-ad {
+        width: 95%;
+        justify-content: center; /* Center on small screens */
+      }
+
+      .right-ad img {
+        width: 150px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Client Product Overview</h2>
+
+  <div class="ads-video">
+
+    <!-- Video -->
+    <div class="video-container" aria-label="Promotional video">
+      <img 
+        src="ad-thumbnail.png" 
+        alt="Video Thumbnail" 
+        class="thumbnail" 
+        id="videoThumbnail"
+      />
+
+      <video id="promoVideo" preload="metadata" playsinline>
+        <source src="https://cdn.dribbble.com/userupload/44379568/file/344fbe342b32660d2dc8e504db7a3064.mp4" type="video/mp4">
+        Your browser does not support HTML video.
+      </video>
+
+      <button class="play-button" id="playBtn" aria-label="Play promotional video"></button>
+    </div>
+
+   
+  </div>
+  
+    <!-- Ad below video, aligned right -->
+    <div class="right-ad">
+      <img src="asd.gif" alt="Ad image below video">
+    </div>
+
+  <script>
+    const video = document.getElementById('promoVideo');
+    const playBtn = document.getElementById('playBtn');
+    const thumbnail = document.getElementById('videoThumbnail');
+
+    playBtn.addEventListener('click', () => {
+      thumbnail.classList.add('hidden');
+      video.play().catch(err => {
+        console.warn('Video play blocked:', err);
+        playBtn.style.display = 'flex';
+      });
+      playBtn.style.display = 'none';
+    });
+
+    video.addEventListener('click', () => {
+      if (!video.paused) {
+        video.pause();
+        playBtn.style.display = 'flex';
+      } else {
+        thumbnail.classList.add('hidden');
+        video.play();
+        playBtn.style.display = 'none';
+      }
+    });
+
+    video.addEventListener('pause', () => {
+      playBtn.style.display = 'flex';
+    });
+
+    video.addEventListener('ended', () => {
+      playBtn.style.display = 'flex';
+      thumbnail.classList.remove('hidden');
+    });
+  </script>
+
+</body>
+</html>

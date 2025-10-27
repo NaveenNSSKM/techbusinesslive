@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Testimonial Slider</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #e8e8e8 0%, #f5f5f5 100%);
+            
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 50px;
+        }
+
+        .testimonial-container {
+            width: 100%;
+           
+            position: relative;
+        }
+
+        .team-avatars {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 60px;
+            position: relative;
+            height: 140px;
+        }
+
+        .avatar-wrapper {
+            position: absolute;
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Positioning for 7 avatars - alternating up and down */
+        .avatar-wrapper:nth-child(1) {
+            left: calc(50% - 360px);
+            top: 30px;
+        }
+        
+        .avatar-wrapper:nth-child(2) {
+            left: calc(50% - 240px);
+            top: 0px;
+        }
+        
+        .avatar-wrapper:nth-child(3) {
+            left: calc(50% - 120px);
+            top: 30px;
+        }
+        
+        .avatar-wrapper:nth-child(4) {
+            left: calc(50% - 0px);
+            top: 0px;
+        }
+        
+        .avatar-wrapper:nth-child(5) {
+            left: calc(50% + 120px);
+            top: 30px;
+        }
+        
+        .avatar-wrapper:nth-child(6) {
+            left: calc(50% + 240px);
+            top: 0px;
+        }
+        
+        .avatar-wrapper:nth-child(7) {
+            left: calc(50% + 360px);
+            top: 30px;
+        }
+
+        .avatar {
+            width: 88px;
+            height: 88px;
+            border-radius: 50%;
+            overflow: hidden;
+            background: #fff;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            position: relative;
+            border: 4px solid transparent;
+        }
+
+        .avatar.active {
+            border-color: #FFA500;
+            transform: scale(1.15);
+            box-shadow: 0 8px 25px rgba(255, 165, 0, 0.3);
+        }
+
+        .avatar:hover:not(.active) {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .testimonial-content {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+            opacity: 1;
+            transition: opacity 0.3s ease;
+        }
+
+        .testimonial-content.fade {
+            opacity: 0;
+        }
+
+        .quote-icon {
+            font-size: 80px;
+            color: #FFA500;
+            line-height: 0.5;
+            margin-bottom: 30px;
+        }
+
+        .author-name {
+            font-size: 32px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 10px;
+        }
+
+        .company {
+            font-size: 14px;
+            letter-spacing: 3px;
+            color: #999;
+            text-transform: uppercase;
+            margin-bottom: 40px;
+        }
+
+        .testimonial-text {
+            font-size: 24px;
+            line-height: 1.8;
+            color: #666;
+            font-weight: 300;
+        }
+
+        .nav-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #666;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+
+        .nav-arrow:hover {
+            background: #fff;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+            color: #FFA500;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .nav-arrow.left {
+            left: 20px;
+        }
+
+        .nav-arrow.right {
+            right: 20px;
+        }
+
+        @media (max-width: 1200px) {
+            .avatar-wrapper:nth-child(1) {
+                left: calc(50% - 300px);
+            }
+            .avatar-wrapper:nth-child(2) {
+                left: calc(50% - 200px);
+            }
+            .avatar-wrapper:nth-child(3) {
+                left: calc(50% - 100px);
+            }
+            .avatar-wrapper:nth-child(4) {
+                left: calc(50%);
+            }
+            .avatar-wrapper:nth-child(5) {
+                left: calc(50% + 100px);
+            }
+            .avatar-wrapper:nth-child(6) {
+                left: calc(50% + 200px);
+            }
+            .avatar-wrapper:nth-child(7) {
+                left: calc(50% + 300px);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .team-avatars {
+                height: 100px;
+            }
+
+            .avatar {
+                width: 70px;
+                height: 70px;
+            }
+
+            .avatar-wrapper:nth-child(1) {
+                left: calc(50% - 210px);
+                top: 20px;
+            }
+            .avatar-wrapper:nth-child(2) {
+                left: calc(50% - 140px);
+                top: 0px;
+            }
+            .avatar-wrapper:nth-child(3) {
+                left: calc(50% - 70px);
+                top: 20px;
+            }
+            .avatar-wrapper:nth-child(4) {
+                left: calc(50%);
+                top: 0px;
+            }
+            .avatar-wrapper:nth-child(5) {
+                left: calc(50% + 70px);
+                top: 20px;
+            }
+            .avatar-wrapper:nth-child(6) {
+                left: calc(50% + 140px);
+                top: 0px;
+            }
+            .avatar-wrapper:nth-child(7) {
+                left: calc(50% + 210px);
+                top: 20px;
+            }
+
+            .testimonial-text {
+                font-size: 18px;
+            }
+
+            .author-name {
+                font-size: 24px;
+            }
+
+            .nav-arrow {
+                width: 40px;
+                height: 40px;
+                font-size: 18px;
+            }
+
+            .quote-icon {
+                font-size: 60px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="testimonial-container">
+        <button class="nav-arrow left">←</button>
+        
+        <div class="team-avatars">
+            <div class="avatar-wrapper">
+                <div class="avatar">
+                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&h=200&fit=crop" alt="Team member 1">
+                </div>
+            </div>
+            <div class="avatar-wrapper">
+                <div class="avatar">
+                    <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200&h=200&fit=crop" alt="Team member 2">
+                </div>
+            </div>
+            <div class="avatar-wrapper">
+                <div class="avatar">
+                    <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&h=200&fit=crop" alt="Team member 3">
+                </div>
+            </div>
+            <div class="avatar-wrapper">
+                <div class="avatar">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&h=200&fit=crop" alt="Team member 4">
+                </div>
+            </div>
+            <div class="avatar-wrapper">
+                <div class="avatar">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop" alt="Team member 5">
+                </div>
+            </div>
+            <div class="avatar-wrapper">
+                <div class="avatar">
+                    <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=200&h=200&fit=crop" alt="Team member 6">
+                </div>
+            </div>
+            <div class="avatar-wrapper">
+                <div class="avatar active">
+                    <img src="https://images.unsplash.com/photo-1520813792240-56fc4a3765a7?w=200&h=200&fit=crop" alt="Team member 7">
+                </div>
+            </div>
+        </div>
+
+        <div class="testimonial-content">
+            <div class="quote-icon">"</div>
+            <h2 class="author-name">Sarah Newman</h2>
+            <p class="company">ENVATO MARKET</p>
+            <p class="testimonial-text">
+                This creative agency stands out with their exceptional talent and expertise. Their ability to think outside the box and bring unique ideas to life is truly impressive. With meticulous attention to detail, they consistently deliver visually stunning and impactful work.
+            </p>
+        </div>
+
+        <button class="nav-arrow right">→</button>
+    </div>
+
+    <script>
+        const avatars = document.querySelectorAll('.avatar');
+        const testimonialContent = document.querySelector('.testimonial-content');
+        const leftArrow = document.querySelector('.nav-arrow.left');
+        const rightArrow = document.querySelector('.nav-arrow.right');
+        let currentIndex = 6;
+        let isAnimating = false;
+
+        const testimonials = [
+            {
+                name: "Emma Richardson",
+                company: "TECH INNOVATIONS",
+                text: "Working with this team has been an absolute pleasure. Their creativity knows no bounds and they always exceed our expectations. Professional, talented, and dedicated to excellence."
+            },
+            {
+                name: "Maria Santos",
+                company: "DESIGN STUDIO",
+                text: "Outstanding service from start to finish. The attention to detail and creative vision brought our project to life in ways we never imagined. Highly recommend their expertise."
+            },
+            {
+                name: "James Mitchell",
+                company: "CREATIVE LABS",
+                text: "Incredible talent and professionalism. They transformed our vision into reality with stunning designs and seamless execution. A true partner in creative excellence."
+            },
+            {
+                name: "Jessica Chen",
+                company: "GLOBAL BRANDS",
+                text: "Their innovative approach and strategic thinking set them apart. Every project is handled with care and precision, resulting in exceptional outcomes every single time."
+            },
+            {
+                name: "Marcus Johnson",
+                company: "MEDIA GROUP",
+                text: "A fantastic team that delivers beyond expectations. Their creative solutions and commitment to quality make them an invaluable partner for any project."
+            },
+            {
+                name: "David Park",
+                company: "DIGITAL AGENCY",
+                text: "Exceptional creativity combined with technical expertise. They understand our needs perfectly and deliver outstanding results that drive real business impact."
+            },
+            {
+                name: "Sarah Newman",
+                company: "ENVATO MARKET",
+                text: "This creative agency stands out with their exceptional talent and expertise. Their ability to think outside the box and bring unique ideas to life is truly impressive. With meticulous attention to detail, they consistently deliver visually stunning and impactful work."
+            }
+        ];
+
+        function updateTestimonial(index) {
+            if (isAnimating) return;
+            isAnimating = true;
+
+            // Fade out content
+            testimonialContent.classList.add('fade');
+
+            setTimeout(() => {
+                // Update active avatar
+                avatars.forEach((avatar, i) => {
+                    avatar.classList.toggle('active', i === index);
+                });
+
+                // Update content
+                const testimonial = testimonials[index];
+                document.querySelector('.author-name').textContent = testimonial.name;
+                document.querySelector('.company').textContent = testimonial.company;
+                document.querySelector('.testimonial-text').textContent = testimonial.text;
+
+                // Fade in content
+                testimonialContent.classList.remove('fade');
+
+                setTimeout(() => {
+                    isAnimating = false;
+                }, 300);
+            }, 300);
+        }
+
+        leftArrow.addEventListener('click', () => {
+            if (isAnimating) return;
+            currentIndex = (currentIndex - 1 + avatars.length) % avatars.length;
+            updateTestimonial(currentIndex);
+        });
+
+        rightArrow.addEventListener('click', () => {
+            if (isAnimating) return;
+            currentIndex = (currentIndex + 1) % avatars.length;
+            updateTestimonial(currentIndex);
+        });
+
+        avatars.forEach((avatar, index) => {
+            avatar.addEventListener('click', () => {
+                if (isAnimating || currentIndex === index) return;
+                currentIndex = index;
+                updateTestimonial(currentIndex);
+            });
+        });
+    </script>
+</body>
+</html>
