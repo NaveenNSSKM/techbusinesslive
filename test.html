@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zimperium Campaigns</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background-color: #f5f7fb;
+      padding: 40px 20px;
+      color: #18204a;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 40px;
+    }
+
+    .campaign-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .campaign-card {
+      background: #fff;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+      transition: transform 0.3s ease;
+    }
+
+    .campaign-card:hover {
+      transform: translateY(-8px);
+    }
+
+    .campaign-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .campaign-info {
+      padding: 15px 20px;
+    }
+
+    .campaign-info h3 {
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+
+    .campaign-info a {
+      color: #007bff;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .campaign-info a:hover {
+      text-decoration: underline;
+    }
+
+    .back-btn {
+      display: inline-block;
+      margin-bottom: 25px;
+      text-decoration: none;
+      color: #007bff;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <a href="index.html" class="back-btn">← Back to Clients</a>
+  <h1>Zimperium Campaigns</h1>
+
+  <div class="campaign-grid">
+    <div class="campaign-card">
+      <a href="https://techbusinesslive.com/integrate/zimperium/mishing_report/email.html" target="_blank">
+        <img src="first.jpg" alt="Zimperium Mishing Report">
+      </a>
+      <div class="campaign-info">
+        <h3>Mishing Report</h3>
+        <a href="https://techbusinesslive.com/integrate/zimperium/mishing_report/email.html" target="_blank">View Campaign →</a>
+      </div>
+    </div>
+
+    <div class="campaign-card">
+      <a href="https://techbusinesslive.com/integrate/zimperium/mishing_solution/email.html" target="_blank">
+        <img src="five.jpg" alt="Zimperium Mishing Solution">
+      </a>
+      <div class="campaign-info">
+        <h3>Mishing Solution</h3>
+        <a href="https://techbusinesslive.com/integrate/zimperium/mishing_solution/email.html" target="_blank">View Campaign →</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
