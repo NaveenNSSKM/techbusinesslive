@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Animated Cards Grid</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: #f5f7fa;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 50px 20px;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 30px;
+      width: 100%;
+      max-width: 1400px;
+    }
+
+    .card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 20px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.12);
+      cursor: pointer;
+      background: #000;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+    }
+
+    .card img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+       /* --- initial cinematic filter --- */
+       filter: brightness(55%) contrast(95%) saturate(85%) sepia(12%);
+      transition: transform 0.6s ease, filter 0.6s ease;
+    }
+
+    .card:hover img {
+      transform: scale(1.1);
+  filter: brightness(70%) contrast(115%) saturate(115%) sepia(5%) blur(0px);
+    }
+
+    .card-content {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 25px;
+      color: #fff;
+      background: linear-gradient(180deg, transparent 40%, rgba(0, 0, 0, 0.85));
+      transition: transform 0.4s ease, opacity 0.4s ease;
+      opacity: 0;
+      transform: translateY(40px);
+    }
+
+    .card:hover .card-content {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .card-content h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      line-height: 1.4;
+      text-shadow: 0 3px 10px rgba(0, 0, 0, 0.6);
+    }
+
+    @media (max-width: 768px) {
+      .card img {
+        height: 220px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="card-grid">
+    <div class="card">
+      <img src="four.jpg" alt="tech" />
+      <div class="card-content">
+        <h3>Zimperium</h3>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="first.jpg" alt="security" />
+      <div class="card-content">
+        <h3>Emerji</h3>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="four.jpg" alt="cyber hygiene" />
+      <div class="card-content">
+        <h3>Trending Micro</h3>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="five.jpg" alt="cloud" />
+      <div class="card-content">
+        <h3>CCWD</h3>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="first.jpg" alt="analytics" />
+      <div class="card-content">
+        <h3>How Data Analytics Improves IT Decision Making</h3>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="four.jpg" alt="AI automation" />
+      <div class="card-content">
+        <h3>Yotta</h3>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="first.jpg" alt="network" />
+      <div class="card-content">
+        <h3>Redhat</h3>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="five.jpg" alt="zero trust" />
+      <div class="card-content">
+        <h3>Mindgate</h3>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="four.jpg" alt="devops" />
+      <div class="card-content">
+        <h3>Zarthi</h3>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="first.jpg" alt="IoT" />
+      <div class="card-content">
+        <h3>SignDesk</h3>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="five.jpg" alt="workspace" />
+      <div class="card-content">
+        <h3>Prezent</h3>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="four.jpg" alt="endpoint" />
+      <div class="card-content">
+        <h3>Redhat</h3>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

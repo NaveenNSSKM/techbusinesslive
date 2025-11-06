@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dynamic Search Results</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Arial', sans-serif;
+    }
+
+    body {
+      background: #f5f7fa;
+      padding: 20px;
+    }
+
+    .search-section {
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      padding: 40px 20px;
+      border-radius: 15px;
+      margin-bottom: 30px;
+    }
+
+    .search-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .filter-dropdown {
+      position: relative;
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .filter-btn {
+      width: 100%;
+      padding: 12px 15px;
+      background: #f8f9fa;
+      border: 2px solid transparent;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.3s;
+    }
+
+    .filter-btn:hover {
+      background: #e9ecef;
+      border-color: #008B8B;
+    }
+
+    .filter-options {
+      display: none;
+      position: absolute;
+      top: calc(100% + 5px);
+      left: 0;
+      right: 0;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+      z-index: 1000;
+      max-height: 250px;
+      overflow-y: auto;
+    }
+
+    .filter-dropdown.active .filter-options {
+      display: block;
+    }
+
+    .filter-options a {
+      display: block;
+      padding: 12px 15px;
+      color: #2c3e50;
+      text-decoration: none;
+      transition: all 0.3s;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .filter-options a:hover {
+      background: #008B8B;
+      color: white;
+      padding-left: 20px;
+    }
+
+    .search-btn {
+      padding: 12px 30px;
+      background: linear-gradient(135deg, #008B8B, #006666);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+
+    .search-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(0,139,139,0.3);
+    }
+
+    /* Cards Section */
+    .cards-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 25px;
+      padding: 20px;
+    }
+
+    .card {
+      position: relative;
+      height: 280px;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    .card-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+
+    .card:hover .card-image {
+      transform: scale(1.1);
+    }
+
+    .card-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+      padding: 30px 20px 20px;
+      transform: translateY(100%);
+      transition: transform 0.4s ease;
+    }
+
+    .card:hover .card-overlay {
+      transform: translateY(0);
+    }
+
+    .card-title {
+      color: white;
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .no-results {
+      text-align: center;
+      padding: 60px 20px;
+      color: #7f8c8d;
+    }
+
+    .no-results i {
+      font-size: 4rem;
+      opacity: 0.3;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .cards-container {
+        grid-template-columns: 1fr;
+      }
+
+      .search-container {
+        flex-direction: column;
+      }
+
+      .filter-dropdown {
+        min-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Search Section -->
+  <div class="search-section">
+    <div class="search-container">
+      <!-- Category Filter -->
+      <div class="filter-dropdown" id="categoryFilter">
+        <button class="filter-btn" onclick="toggleFilter('categoryFilter')">
+          <span id="categoryText">All Categories</span>
+          <i class="fas fa-chevron-down"></i>
+        </button>
+        <div class="filter-options">
+          <a href="#" onclick="selectFilter('categoryFilter', 'All Categories', event)">All Categories</a>
+          <a href="#" onclick="selectFilter('categoryFilter', 'POC', event)">POC</a>
+          <a href="#" onclick="selectFilter('categoryFilter', 'Direct Campaigns', event)">Direct Campaigns</a>
+        </div>
+      </div>
+
+      <!-- POC Filter -->
+      <div class="filter-dropdown" id="pocFilter">
+        <button class="filter-btn" onclick="toggleFilter('pocFilter')">
+          <span id="pocText">POC</span>
+          <i class="fas fa-chevron-down"></i>
+        </button>
+        <div class="filter-options">
+          <a href="#" onclick="selectFilter('pocFilter', 'All POCs', event)">All POCs</a>
+          <a href="#" onclick="selectFilter('pocFilter', 'Zimperium', event)">Zimperium</a>
+          <a href="#" onclick="selectFilter('pocFilter', 'Emerji', event)">Emerji</a>
+          <a href="#" onclick="selectFilter('pocFilter', 'Trending Micro', event)">Trending Micro</a>
+          <a href="#" onclick="selectFilter('pocFilter', 'CCWD', event)">CCWD</a>
+        </div>
+      </div>
+
+      <!-- Campaign Filter -->
+      <div class="filter-dropdown" id="campaignFilter">
+        <button class="filter-btn" onclick="toggleFilter('campaignFilter')">
+          <span id="campaignText">Direct Campaigns</span>
+          <i class="fas fa-chevron-down"></i>
+        </button>
+        <div class="filter-options">
+          <a href="#" onclick="selectFilter('campaignFilter', 'All Campaigns', event)">All Campaigns</a>
+          <a href="#" onclick="selectFilter('campaignFilter', 'Yotta', event)">Yotta</a>
+          <a href="#" onclick="selectFilter('campaignFilter', 'Redhat', event)">Redhat</a>
+          <a href="#" onclick="selectFilter('campaignFilter', 'Mindgate', event)">Mindgate</a>
+          <a href="#" onclick="selectFilter('campaignFilter', 'Zarthi', event)">Zarthi</a>
+        </div>
+      </div>
+
+      <!-- Search Button -->
+      <button class="search-btn" onclick="performSearch()">
+        <i class="fas fa-search"></i> Search
+      </button>
+    </div>
+  </div>
+
+  <!-- Cards Container -->
+  <div class="cards-container" id="cardsContainer">
+    <div class="no-results">
+      <i class="fas fa-search"></i>
+      <p>Select filters and click search to view results</p>
+    </div>
+  </div>
+
+  <script>
+    // Sample data for different categories
+    const cardData = {
+      'POC': {
+        'Zimperium': [
+          { title: 'Zimperium Mobile Security Solution', image: 'https://images.unsplash.com/photo-1563986768609-322da13575f3?w=600' },
+          { title: 'Advanced Threat Detection', image: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=600' }
+        ],
+        'Emerji': [
+          { title: 'Emerji Cloud Platform', image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=600' },
+          { title: 'Data Analytics Dashboard', image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600' }
+        ],
+        'Trending Micro': [
+          { title: 'Endpoint Management Solution', image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=600' },
+          { title: 'Network Security Gateway', image: 'https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=600' }
+        ],
+        'CCWD': [
+          { title: 'Cloud Compliance Monitoring', image: 'https://images.unsplash.com/photo-1573164713988-8665fc963095?w=600' },
+          { title: 'Security Audit Reports', image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600' }
+        ]
+      },
+      'Direct Campaigns': {
+        'Yotta': [
+          { title: 'Yotta Infrastructure Services', image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600' },
+          { title: 'Data Center Solutions', image: 'https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=600' }
+        ],
+        'Redhat': [
+          { title: 'RedHat Enterprise Linux', image: 'https://images.unsplash.com/photo-1629654297299-c8506221ca97?w=600' },
+          { title: 'OpenShift Container Platform', image: 'https://images.unsplash.com/photo-1667372393119-3d4c48d07fc9?w=600' }
+        ],
+        'Mindgate': [
+          { title: 'AI-Powered Analytics', image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=600' },
+          { title: 'Machine Learning Solutions', image: 'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=600' }
+        ],
+        'Zarthi': [
+          { title: 'Digital Transformation Services', image: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=600' },
+          { title: 'Business Process Automation', image: 'https://images.unsplash.com/photo-1553877522-43269d4ea984?w=600' }
+        ]
+      }
+    };
+
+    const activeFilters = {
+      category: 'All Categories',
+      poc: 'All POCs',
+      campaign: 'All Campaigns'
+    };
+
+    function toggleFilter(filterId) {
+      const dropdown = document.getElementById(filterId);
+      const allDropdowns = document.querySelectorAll('.filter-dropdown');
+      
+      allDropdowns.forEach(d => {
+        if (d.id !== filterId) d.classList.remove('active');
+      });
+      
+      dropdown.classList.toggle('active');
+    }
+
+    function selectFilter(filterId, value, event) {
+      event.preventDefault();
+      const textId = filterId.replace('Filter', 'Text');
+      document.getElementById(textId).textContent = value;
+      
+      if (filterId === 'categoryFilter') activeFilters.category = value;
+      if (filterId === 'pocFilter') activeFilters.poc = value;
+      if (filterId === 'campaignFilter') activeFilters.campaign = value;
+      
+      toggleFilter(filterId);
+    }
+
+    function performSearch() {
+      const container = document.getElementById('cardsContainer');
+      let cards = [];
+
+      // Determine which cards to show based on filters
+      if (activeFilters.category === 'POC' && activeFilters.poc !== 'All POCs') {
+        cards = cardData['POC'][activeFilters.poc] || [];
+      } else if (activeFilters.category === 'Direct Campaigns' && activeFilters.campaign !== 'All Campaigns') {
+        cards = cardData['Direct Campaigns'][activeFilters.campaign] || [];
+      } else if (activeFilters.category === 'POC') {
+        // Show all POC cards
+        Object.values(cardData['POC']).forEach(arr => cards.push(...arr));
+      } else if (activeFilters.category === 'Direct Campaigns') {
+        // Show all campaign cards
+        Object.values(cardData['Direct Campaigns']).forEach(arr => cards.push(...arr));
+      } else {
+        // Show all cards
+        Object.values(cardData).forEach(category => {
+          Object.values(category).forEach(arr => cards.push(...arr));
+        });
+      }
+
+      // Render cards
+      if (cards.length === 0) {
+        container.innerHTML = `
+          <div class="no-results">
+            <i class="fas fa-inbox"></i>
+            <p>No results found for the selected filters</p>
+          </div>
+        `;
+      } else {
+        container.innerHTML = cards.map(card => `
+          <div class="card">
+            <img src="${card.image}" alt="${card.title}" class="card-image">
+            <div class="card-overlay">
+              <h3 class="card-title">${card.title}</h3>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    // Close dropdowns when clicking outside
+    document.addEventListener('click', function(event) {
+      if (!event.target.closest('.filter-dropdown')) {
+        document.querySelectorAll('.filter-dropdown').forEach(dropdown => {
+          dropdown.classList.remove('active');
+        });
+      }
+    });
+
+    // Load all cards initially
+    performSearch();
+  </script>
+
+</body>
+</html>
